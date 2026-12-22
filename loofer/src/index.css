@@ -1,7 +1,7 @@
 :root {
   --text: #000000;
   --text-h: #9689b6;
-  --bg: hsl(0, 71%, 63%);
+  --bg: #f5f5f5;
   --border: #1b9ee9;
   --code-bg: #3387e7;
   --accent: #3ba7ff;
@@ -37,11 +37,9 @@ body {
 }
 
 #root {
-
+  width: 100%;
   max-width: 100%;
   margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
   min-height: 100svh;
   display: flex;
   flex-direction: column;

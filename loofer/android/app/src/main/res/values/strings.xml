@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">loofer</string>
+    <string name="title_activity_main">loofer</string>
+    <string name="package_name">www.loofer.com</string>
+    <string name="custom_url_scheme">www.loofer.com</string>
+    <string name="volume_service_label">Loofer Volume Shortcut</string>
+    <string name="volume_service_description">Press Volume Up twice to turn ON Loofer camera detection, or Volume Down twice to turn it OFF.</string>
+</resources>

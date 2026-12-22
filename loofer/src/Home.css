@@ -1,102 +1,14 @@
-
-.home-page {
-  min-height: 100vh;
-  padding: 40px;
-  background: var(--bg-color);
-  color: var(--text-color);
-}
-
-.home-header {
-  margin-bottom: 30px;
-}
-
-.home-header h1 {
-  margin: 0;
-  font-size: 32px;
-}
-
-.home-header p {
-  margin-top: 8px;
-  color: #777;
-}
-
-.camera-card {
-  max-width: 1200px;
-  height:400px;
-  margin: auto;
-  padding: 25px;
-  background: var(--card-color);
-  border-radius: 16px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
-}
-
-.camera-card h2 {
-  margin-bottom: 20px;
-}
-
-.camera-box {
-  width: 100%;
-  background: #000;
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-.camera-box img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.camera-status {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 15px;
-  font-weight: 600;
-}
-
-.status-dot {
-  width: 10px;
-  height: 10px;
-  background: #22c55e;
-  border-radius: 50%;
-}
-
-.home-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 25px;
-}
-
-.language-selector {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.language-selector label {
-  font-weight: 600;
-}
-
-.language-selector select {
-  padding: 10px 14px;
-  border-radius: 8px;
-  border: 1px solid #ccc;
-  background: white;
-  font-size: 14px;
-  cursor: pointer;
-}
 .home {
   min-height: 100vh;
   padding: 30px;
   background: #f5f5f5;
   color: #111;
   box-sizing: border-box;
+  text-align: left;
 }
 
 .home-header {
-  max-width: 1200px;
+  max-width: 800px;
   margin: 0 auto 25px;
   display: flex;
   justify-content: space-between;
@@ -108,10 +20,11 @@
   margin: 0;
   font-size: 34px;
   font-weight: 800;
+  color: #111;
 }
 
 .brand p {
-  margin: 5px 0;
+  margin: 5px 0 0;
   color: #666;
 }
 
@@ -125,7 +38,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  background: rgb(248, 243, 243);
+  background: #ffffff;
   padding: 10px 14px;
   border-radius: 12px;
   border: 1px solid #ddd;
@@ -136,12 +49,16 @@
   outline: none;
   padding: 5px;
   font-size: 15px;
-  background: rgb(14, 12, 12);
+  background: transparent;
+  color: #111;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .voice-button {
   border: 1px solid #ddd;
   background: white;
+  color: #111;
   padding: 12px 16px;
   border-radius: 12px;
   cursor: pointer;
@@ -151,20 +68,36 @@
 .voice-button.active {
   background: #111;
   color: white;
+  border-color: #111;
+}
+
+.shortcut-button {
+  border: 1px solid #ddd;
+  background: white;
+  color: #111;
+  padding: 12px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.shortcut-button.enabled {
+  background: #18a558;
+  color: white;
+  border-color: #18a558;
 }
 
 .camera-card,
 .detection-card {
   max-width: 800px;
-  height: 500px;
   position: relative;
-  
   margin: 0 auto 25px;
   background: white;
   padding: 22px;
   border-radius: 18px;
   border: 1px solid #e5e5e5;
   box-sizing: border-box;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
 }
 
 .card-title {
@@ -177,6 +110,7 @@
 .card-title h2 {
   margin: 0;
   font-size: 22px;
+  color: #111;
 }
 
 .live-badge {
@@ -189,9 +123,9 @@
 }
 
 .camera-box {
-  position: relative ;
+  position: relative;
   width: 100%;
-  height: 500px;
+  height: 420px;
   background: #111;
   border-radius: 14px;
   overflow: hidden;
@@ -200,10 +134,30 @@
   align-items: center;
 }
 
-.camera-box img {
+.camera-box img,
+.camera-box video {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.camera-start-button {
+  position: absolute;
+  z-index: 2;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #111;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.camera-start-button:hover {
+  background: #f0f0f0;
 }
 
 .camera-status {
@@ -212,6 +166,7 @@
   align-items: center;
   gap: 8px;
   font-weight: 600;
+  color: #111;
 }
 
 .status-dot {
@@ -219,6 +174,11 @@
   height: 10px;
   background: #18a558;
   border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-dot.inactive {
+  background: #f59e0b;
 }
 
 .object-count {
@@ -231,6 +191,53 @@
   align-items: center;
   justify-content: center;
   font-weight: bold;
+}
+
+.server-config {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.server-config label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #444;
+}
+
+.server-config input {
+  flex: 1;
+  min-width: 180px;
+  padding: 8px 12px;
+  border: 1px solid #d4d4d4;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #111;
+  background: #fafafa;
+}
+
+.server-config button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 10px;
+  background: #111;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.backend-error {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 14px;
+  font-weight: 500;
+  word-break: break-word;
 }
 
 .object-list {
@@ -260,6 +267,7 @@
   margin: 0 0 5px;
   font-size: 19px;
   text-transform: capitalize;
+  color: #111;
 }
 
 .object-info p {
@@ -277,6 +285,7 @@
   padding: 7px 10px;
   border-radius: 8px;
   background: #f0f0f0;
+  color: #111;
   font-weight: bold;
 }
 
@@ -303,7 +312,6 @@
 }
 
 @media (max-width: 768px) {
-
   .home {
     padding: 15px;
   }
@@ -324,7 +332,7 @@
   }
 
   .camera-box {
-    height: 350px;
+    height: 300px;
   }
 
   .object-item {
